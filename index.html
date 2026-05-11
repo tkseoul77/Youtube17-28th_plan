@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리얼로펌 유튜브 12편 제작 플랜 | ep17~ep28</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
+:root{--primary:#0f2544;--accent:#d94f2b;--accent2:#f0a500;--bg:#f2ede6;--card:#fff;--text:#1a1a2e;--muted:#6b7280;--border:#ddd6cc;--green:#1a5c3a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+.top-header{background:var(--primary);color:#fff;padding:24px 48px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--accent);}
+.th-inner{display:flex;align-items:flex-start;gap:16px;}
+.logo-box{background:#fff;padding:2px;width:64px;height:64px;flex-shrink:0;border-radius:8px;overflow:hidden;}
+.logo-box img{width:100%;height:100%;object-fit:contain;}
+.brand{font-size:11px;letter-spacing:3px;opacity:.6;margin-bottom:6px;}
+.top-header h1{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;line-height:1.45;}
+.meta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.meta span{font-size:13px;font-weight:600;color:#1a1a2e;background:#f0e8d8;padding:5px 14px;border-radius:20px;}
+.sprint-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:8px 20px;border-radius:10px;flex-shrink:0;text-align:center;line-height:1.6;}
+.tab-nav{background:var(--primary);display:flex;padding:0 48px;gap:2px;border-bottom:1px solid rgba(255,255,255,.12);}
+.tab-btn{padding:13px 20px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;font-family:'Noto Sans KR',sans-serif;border-bottom:3px solid transparent;transition:all .2s;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent2);}
+.tab-btn:hover{color:rgba(255,255,255,.85);}
+.section{display:none;padding:36px 48px 80px;max-width:1200px;margin:0 auto;}
+.section.active{display:block;}
+.sec-title{font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.divider{height:1px;background:var(--border);margin:32px 0;}
+.plan-card{background:var(--card);border-radius:12px;padding:24px 26px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.plan-card.full{grid-column:1/-1;}
+.card-label{font-size:15px;color:var(--primary);font-weight:800;margin-bottom:14px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4;}
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);border-top:3px solid var(--accent);text-align:center;}
+.stat-lbl{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;margin-bottom:8px;}
+.stat-val{font-size:24px;font-weight:900;color:var(--primary);line-height:1.1;}
+.stat-sub{font-size:13px;color:var(--muted);margin-top:5px;}
+/* BADGES */
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.badge.유입{background:#fff0ec;color:#d94f2b;border:1px solid #d94f2b;}
+.badge.전문{background:#e8edf8;color:#0f2544;border:1px solid #0f2544;}
+.badge.전환{background:#e8f4ea;color:#1a5c3a;border:1px solid #1a5c3a;}
+.badge.강클{background:#fff0ee;color:#7f1900;border:1px solid #7f1900;font-weight:900;}
+.badge.s1{background:#fff3e0;color:#b35c00;border:1px solid #e8a000;font-size:11px;}
+.badge.s2{background:#fce4ec;color:#880e4f;border:1px solid #c2185b;font-size:11px;}
+.badge.s3{background:#e8f5e9;color:#1b5e20;border:1px solid #388e3c;font-size:11px;}
+.badge.s4{background:#f3e5f5;color:#4a148c;border:1px solid #7b1fa2;font-size:11px;}
+.badge.s5{background:#fbe9e7;color:#bf360c;border:1px solid #e64a19;font-size:11px;}
+.badge.s6{background:#e3f2fd;color:#0d47a1;border:1px solid #1565c0;font-size:11px;}
+.badge.s7{background:#e0f2f1;color:#004d40;border:1px solid #00796b;font-size:11px;}
+/* STRATEGY */
+.strat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:14px;}
+.st-card{padding:20px;border-radius:10px;}
+.st-card.in{background:#fff0ec;border-top:3px solid var(--accent);}
+.st-card.ex{background:#e8edf8;border-top:3px solid var(--primary);}
+.st-card.cv{background:#e8f4ea;border-top:3px solid var(--green);}
+.st-card h5{font-size:15px;font-weight:800;margin-bottom:12px;}
+.st-card.in h5{color:var(--accent);}
+.st-card.ex h5{color:var(--primary);}
+.st-card.cv h5{color:var(--green);}
+.st-card ul{list-style:none;}
+.st-card ul li{font-size:14px;line-height:1.85;color:#444;padding-left:16px;position:relative;}
+.st-card ul li::before{content:'·';position:absolute;left:0;font-weight:900;}
+/* RATIO */
+.ratio-bar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0;}
+.ratio-seg{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;gap:6px;}
+.ratio-in{background:var(--accent);}
+.ratio-ex{background:var(--primary);}
+.ratio-cv{background:var(--green);}
+/* FUNNEL */
+.funnel-row{display:flex;gap:4px;margin:16px 0;}
+.funnel-step{flex:1;text-align:center;padding:12px 6px;border-radius:8px;font-size:13px;font-weight:700;}
+.f1{background:#d94f2b;color:#fff;}
+.f2{background:#c44b28;color:#fff;}
+.f3{background:#1a3a5c;color:#fff;}
+.f4{background:#0f2544;color:#fff;}
+.f5{background:#1a5c3a;color:#fff;}
+.funnel-sub{font-size:11px;font-weight:400;opacity:.85;margin-top:3px;}
+/* 7대 시리즈 */
+.series-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;}
+.ser-card{padding:16px;border-radius:10px;border:1px solid var(--border);}
+.ser-card:nth-child(1){background:#fff3e0;border-left:3px solid #f0a500;}
+.ser-card:nth-child(2){background:#fce4ec;border-left:3px solid #c2185b;}
+.ser-card:nth-child(3){background:#e8f5e9;border-left:3px solid #388e3c;}
+.ser-card:nth-child(4){background:#f3e5f5;border-left:3px solid #7b1fa2;}
+.ser-card:nth-child(5){background:#fbe9e7;border-left:3px solid #e64a19;}
+.ser-card:nth-child(6){background:#e3f2fd;border-left:3px solid #1565c0;}
+.ser-card:nth-child(7){background:#e0f2f1;border-left:3px solid #00796b;}
+.ser-card .ser-num{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;margin-bottom:4px;}
+.ser-card .ser-name{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:4px;}
+.ser-card .ser-tag{font-size:12px;color:#fff;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:8px;}
+.ser-card:nth-child(1) .ser-tag{background:#f0a500;}
+.ser-card:nth-child(2) .ser-tag{background:#c2185b;}
+.ser-card:nth-child(3) .ser-tag{background:#388e3c;}
+.ser-card:nth-child(4) .ser-tag{background:#7b1fa2;}
+.ser-card:nth-child(5) .ser-tag{background:#e64a19;}
+.ser-card:nth-child(6) .ser-tag{background:#1565c0;}
+.ser-card:nth-child(7) .ser-tag{background:#00796b;}
+.ser-card ul{list-style:none;}
+.ser-card ul li{font-size:13px;color:#555;line-height:1.7;padding-left:12px;position:relative;}
+.ser-card ul li::before{content:'·';position:absolute;left:0;font-weight:900;}
+/* MONTHLY PLAN TABLE */
+.ep-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px;}
+.ep-table th{background:var(--primary);color:#fff;padding:11px 14px;text-align:left;font-size:12px;letter-spacing:1px;font-weight:700;}
+.ep-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.6;}
+.ep-table tr:nth-child(even) td{background:#faf8f4;}
+.ep-num{font-weight:900;color:var(--primary);font-size:13px;}
+.ep-title{font-weight:700;color:#222;}
+.series-row-div td{background:#0f2544 !important;color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;padding:7px 14px;}
+/* MONTHLY GROUPS */
+.month-header{background:var(--primary);color:#fff;padding:16px 24px;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:space-between;margin-top:28px;}
+.month-header h3{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;}
+.month-header .m-info{font-size:13px;opacity:.75;}
+.month-badge{display:flex;gap:8px;}
+.m-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.mb-in{background:rgba(217,79,43,.8);color:#fff;}
+.mb-ex{background:rgba(255,255,255,.25);color:#fff;}
+.mb-cv{background:rgba(26,92,58,.8);color:#fff;}
+.month-body{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;}
+/* EP DETAIL CARDS */
+.ep-card{padding:22px 26px;border-bottom:1px solid var(--border);}
+.ep-card:last-child{border-bottom:none;}
+.ep-card-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;}
+.ep-num-badge{background:var(--primary);color:#fff;font-size:22px;font-weight:900;width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Noto Serif KR',serif;}
+.ep-num-badge.강클{background:#7f1900;}
+.ep-card-meta{flex:1;}
+.ep-card-title{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;color:var(--primary);line-height:1.45;margin-bottom:8px;}
+.ep-card-title.강클-title{color:#7f1900;}
+.ep-card-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.ep-card-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.ep-body-col h6{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px;}
+.ep-body-col ul{list-style:none;}
+.ep-body-col ul li{font-size:14px;line-height:1.8;color:#444;padding-left:14px;position:relative;}
+.ep-body-col ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px;}
+.note-box{background:#fff8ee;border-left:3px solid var(--accent2);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;color:#555;margin-top:12px;line-height:1.7;}
+.warn-note{background:#fff0ee;border-left-color:#7f1900;}
+/* PAST EP TABLE */
+.views-big{font-weight:900;color:var(--accent);font-size:15px;}
+.views-sm{color:var(--muted);font-size:13px;}
+.st-done{font-size:12px;font-weight:700;color:var(--green);}
+.st-pend{font-size:12px;font-weight:700;color:var(--accent2);}
+/* GUIDE */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.guide-card{background:var(--card);border-radius:12px;padding:24px;border:1px solid var(--border);}
+.guide-card h4{font-size:16px;font-weight:800;color:var(--primary);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.guide-card ol{list-style:none;counter-reset:gc;}
+.guide-card ol li{font-size:14px;line-height:1.9;color:#444;padding-left:28px;position:relative;counter-increment:gc;margin-bottom:2px;}
+.guide-card ol li::before{content:counter(gc);position:absolute;left:0;width:20px;height:20px;background:var(--primary);color:#fff;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.guide-card ul{list-style:none;}
+.guide-card ul li{font-size:14px;line-height:1.9;color:#444;padding-left:18px;position:relative;}
+.guide-card ul li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:11px;}
+/* CHECKLIST */
+.chk-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;}
+.chk-table th{background:var(--primary);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:700;}
+.chk-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.65;}
+.chk-table tr:nth-child(even) td{background:#faf8f4;}
+.chk-num{font-weight:900;color:var(--primary);text-align:center;}
+.chk-key{font-size:13px;color:var(--accent);font-weight:700;}
+.cta-box{background:var(--primary);color:#fff;border-radius:12px;padding:24px;text-align:center;margin-top:20px;}
+.cta-box h4{font-family:'Noto Serif KR',serif;font-size:18px;margin-bottom:10px;}
+.cta-box p{font-size:14px;opacity:.85;line-height:1.7;}
+.cta-box a{color:var(--accent2);font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div class="th-inner">
+    <div class="logo-box"><img src="data:image/jpeg;base64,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" alt="리얼로펌 로고"></div>
+    <div>
+      <div class="brand">리얼로펌 유튜브 원고 시스템</div>
+      <h1>향후 12편 제작 플랜 — ep17 ~ ep28<br>2026년 5월 · 6월 · 7월 3개월 편성표</h1>
+      <div class="meta">
+        <span>📅 2026. 05. 12</span>
+        <span>🎬 ep17 ~ ep28</span>
+        <span>📁 3개월 / 12편</span>
+        <span>✍ 작성 이사 김충식</span>
+        <span>🎯 효경씨 인수인계용</span>
+      </div>
+    </div>
+  </div>
+  <div class="sprint-badge">5일 스프린트<br>12편 생산</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('strategy',this)">📋 편성 전략</button>
+  <button class="tab-btn" onclick="showTab('past',this)">📺 기제작 목록 (ep1~16)</button>
+  <button class="tab-btn" onclick="showTab('future',this)">🎬 향후 12편 상세</button>
+  <button class="tab-btn" onclick="showTab('guide',this)">📌 제작 가이드</button>
+</div>
+
+<!-- ========== TAB 1: 편성 전략 ========== -->
+<div class="section active" id="section-strategy">
+
+  <div class="sec-title">채널 현황 — 2026. 5월 기준</div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">구독자</div><div class="stat-val">824명</div><div class="stat-sub">채널 개설 약 4개월</div></div>
+    <div class="stat-card"><div class="stat-lbl">총 조회수</div><div class="stat-val">212,220회</div><div class="stat-sub">롱폼 누적</div></div>
+    <div class="stat-card"><div class="stat-lbl">최고 단일 영상</div><div class="stat-val">152,515회</div><div class="stat-sub">3화 생계비계좌 은행방문</div></div>
+    <div class="stat-card" style="border-top-color:var(--accent2)"><div class="stat-lbl">알고리즘 포지션</div><div class="stat-val" style="color:var(--accent2);font-size:18px">압류·추심·통장</div><div class="stat-sub">탐색 유입 60.5%</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">향후 3개월 편성 전략 방향</div>
+
+  <div class="plan-card full">
+    <div class="card-label">핵심 방향 — 알고리즘 유지 + 전문성 확장 + 퍼널 완성</div>
+    <p style="font-size:15px;line-height:1.9;color:#444;margin-bottom:18px;">
+      현재 알고리즘은 리얼로펌을 <strong style="color:var(--accent);">"압류·추심 해결 채널"</strong>로 분류·추천 중이다.
+      ep10~ep16에서 개인회생 전문성 시리즈를 집중 편성한 만큼, ep17~ep28에서는
+      <strong>매월 유입형 2편 + 전문성형 1편 + 전환형 1편의 균형 구조</strong>로 알고리즘 포지션을 유지하면서
+      수임 퍼널을 완성한다. 아래 4월 전략 보고서에서 수립한 <strong>7대 시리즈 체계와 5단계 퍼널 구조</strong>를 기준으로 각 편을 배치한다.
+    </p>
+
+    <!-- 비율 바 -->
+    <div class="ratio-bar">
+      <div class="ratio-seg ratio-in" style="width:50%">🔥 유입형 6편 (50%) — 월 2편</div>
+      <div class="ratio-seg ratio-ex" style="width:25%">📚 전문성형 3편 (25%) — 월 1편</div>
+      <div class="ratio-seg ratio-cv" style="width:25%">🎯 전환형 3편 (25%) — 월 1편</div>
+    </div>
+
+    <div class="strat-grid">
+      <div class="st-card in">
+        <h5>🔥 유입형 6편</h5>
+        <ul>
+          <li>통장거래내역의 비밀 (ep17)</li>
+          <li>급여압류 당하면 이렇게 됩니다 (ep18)</li>
+          <li>채권추심 이건 불법 (ep21)</li>
+          <li>직장인 개인회생 완전가이드 (ep22)</li>
+          <li style="color:#7f1900;font-weight:700">돈 안 갚고 버티면 3년 후 (ep25) ★어그로성</li>
+          <li>통장압류 직전 신호 5가지 (ep26)</li>
+        </ul>
+      </div>
+      <div class="st-card ex">
+        <h5>📚 전문성형 3편</h5>
+        <ul>
+          <li>면제채무 vs 비면제채무 (ep19)</li>
+          <li>부산 회생법원 보정권고 (ep23)</li>
+          <li>자영업자 회생 소득증명 (ep27)</li>
+        </ul>
+      </div>
+      <div class="st-card cv">
+        <h5>🎯 전환형 3편</h5>
+        <ul>
+          <li>개인회생 하고도 다시 무너지는 이유 (ep20)</li>
+          <li>파산해도 인생 안 끝납니다 (ep24)</li>
+          <li>개인회생 신청하면 바로 벌어지는 변화 (ep28)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">7대 시리즈 체계 — 각 편의 시리즈 소속</div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">4월 전략 보고서 Chapter 05에서 수립한 콘텐츠 운영 구조 기준 (모든 영상은 하나의 시리즈에 속하고, 모든 시리즈는 퍼널로 연결된다)</p>
+  <div class="series-grid">
+    <div class="ser-card"><div class="ser-num">SERIES 01</div><div class="ser-name">압류 생존 시리즈</div><div class="ser-tag">조회수 핵심</div><ul><li>ep18 급여압류</li><li>ep26 통장압류 직전 신호</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 02</div><div class="ser-name">추심 대응 시리즈</div><div class="ser-tag">공포 해결+신뢰</div><ul><li>ep17 통장거래내역</li><li>ep21 채권추심 불법</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 03</div><div class="ser-name">개인회생 판단 시리즈</div><div class="ser-tag">전환 직전</div><ul><li>ep22 직장인 회생</li><li>ep27 자영업자 회생</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 04</div><div class="ser-name">개인파산 오해 깨기</div><div class="ser-tag">고객 풀 확장</div><ul><li>ep24 파산해도 안 끝납니다</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 05</div><div class="ser-name">실패·리스크 시리즈</div><div class="ser-tag">공포 기반 전환</div><ul><li>ep20 다시 무너지는 이유</li><li>ep25 버티면 3년 후</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 06</div><div class="ser-name">결정 강제 시리즈</div><div class="ser-tag">상담 직접 유도</div><ul><li>ep19 면제채무 정리</li><li>ep28 신청하면 벌어지는 변화</li></ul></div>
+    <div class="ser-card"><div class="ser-num">SERIES 07</div><div class="ser-name">사례·결과 시리즈</div><div class="ser-tag">신뢰→행동</div><ul><li>ep23 부산 회생법원 보정권고</li></ul></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">5단계 퍼널 구조 — 각 편의 퍼널 위치</div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">4월 전략 보고서 Chapter 06 핵심 퍼널 흐름 기준 (공포로 들어오고, 결정에서 수임이 된다)</p>
+  <div class="funnel-row">
+    <div class="funnel-step f1">공포 유입<div class="funnel-sub">압류·추심·통장<br>ep18 ep21 ep26</div></div>
+    <div class="funnel-step f2">상황 이해<div class="funnel-sub">대응법·체크리스트<br>ep17 ep22</div></div>
+    <div class="funnel-step f3">구조 인식<div class="funnel-sub">회생·파산 이해<br>ep19 ep23 ep27</div></div>
+    <div class="funnel-step f4">결정 강제<div class="funnel-sub">"나는 해야 하나?"<br>ep20 ep24 ep25</div></div>
+    <div class="funnel-step f5">상담 전환<div class="funnel-sub">무료 상담 신청<br>ep28 (CTA 핵심)</div></div>
+  </div>
+  <div style="background:#fff8ee;border-left:4px solid var(--accent2);padding:12px 18px;border-radius:0 8px 8px 0;font-size:14px;color:#555;line-height:1.8;margin-top:8px;">
+    <strong style="color:var(--primary);">📌 CTA 통일 스크립트 (모든 영상 동일 적용)</strong><br>
+    "이 영상을 끝까지 보셨다면, 설명란에서 다음 단계를 확인하세요." |
+    "지금 상황이 걱정되신다면, 설명란 무료상담 링크를 클릭하세요." |
+    "다음 편에서는 [주제]를 다룹니다 — 구독 후 알림 설정하세요."
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">3개월 월별 편성 개요 — 매월 유입2 + 전문1 + 전환1</div>
+  <div class="plan-card full">
+    <table class="ep-table" style="margin-top:0">
+      <thead><tr><th style="width:70px">편번호</th><th>제목</th><th style="width:90px">유형</th><th style="width:70px">월</th><th style="width:80px">시리즈</th><th>핵심 선정 이유</th></tr></thead>
+      <tbody>
+        <tr class="series-row-div"><td colspan="6">📅 5월 · ep17~ep20 · 유입2 + 전문1 + 전환1</td></tr>
+        <tr><td class="ep-num">ep17</td><td class="ep-title">통장거래내역의 비밀 — 법원이 통장을 이렇게 봅니다</td><td><span class="badge 유입">유입형</span></td><td style="font-size:13px;color:var(--muted)">5월 1주</td><td><span class="badge s2">Series 02</span></td><td style="font-size:14px;color:#444">ep16 예고 이행. 실무 통장 분석 — 전국 채널 부재 주제</td></tr>
+        <tr><td class="ep-num">ep18</td><td class="ep-title">급여압류 당하면 월급 실제로 이렇게 됩니다</td><td><span class="badge 유입">유입형</span></td><td style="font-size:13px;color:var(--muted)">5월 2주</td><td><span class="badge s1">Series 01</span></td><td style="font-size:14px;color:#444">직장인 타겟 확장. 쇼츠 2위 주제 롱폼화. 공포→해결 구조</td></tr>
+        <tr><td class="ep-num">ep19</td><td class="ep-title">개인회생 — 갚아야 하는 돈 vs 면제되는 돈 총정리</td><td><span class="badge 전문">전문성형</span></td><td style="font-size:13px;color:var(--muted)">5월 3주</td><td><span class="badge s6">Series 06</span></td><td style="font-size:14px;color:#444">신청 전 가장 많이 묻는 질문. 검색 유입 + 상담 전환 동시</td></tr>
+        <tr><td class="ep-num">ep20</td><td class="ep-title">개인회생 하고도 다시 무너지는 사람의 공통점</td><td><span class="badge 전환">전환형</span></td><td style="font-size:13px;color:var(--muted)">5월 4주</td><td><span class="badge s5">Series 05</span></td><td style="font-size:14px;color:#444">실패 케이스 공포 → "전문가 필요" 각인 → 상담 직결</td></tr>
+        <tr class="series-row-div"><td colspan="6">📅 6월 · ep21~ep24 · 유입2 + 전문1 + 전환1</td></tr>
+        <tr><td class="ep-num">ep21</td><td class="ep-title">채권추심 이건 불법입니다 — 당장 신고하세요</td><td><span class="badge 유입">유입형</span></td><td style="font-size:13px;color:var(--muted)">6월 1주</td><td><span class="badge s2">Series 02</span></td><td style="font-size:14px;color:#444">분노 트리거 극대화. 쇼츠 상위권 주제 롱폼 확장</td></tr>
+        <tr><td class="ep-num">ep22</td><td class="ep-title">직장인 개인회생 완전 가이드 — 회사는 알게 되나요</td><td><span class="badge 유입">유입형</span></td><td style="font-size:13px;color:var(--muted)">6월 2주</td><td><span class="badge s3">Series 03</span></td><td style="font-size:14px;color:#444">"회사 통보 여부" 직장인 1순위 불안. ep18 연결 시리즈</td></tr>
+        <tr><td class="ep-num">ep23</td><td class="ep-title">부산 회생법원 보정권고 — 실제 사례 완전 정리</td><td><span class="badge 전문">전문성형</span></td><td style="font-size:13px;color:var(--muted)">6월 3주</td><td><span class="badge s7">Series 07</span></td><td style="font-size:14px;color:#444">전국 채널 부재 주제. 부산 로컬 독점 포지션 확립 핵심</td></tr>
+        <tr><td class="ep-num">ep24</td><td class="ep-title">파산해도 인생 안 끝납니다 — 실제로 달라지는 것들</td><td><span class="badge 전환">전환형</span></td><td style="font-size:13px;color:var(--muted)">6월 4주</td><td><span class="badge s4">Series 04</span></td><td style="font-size:14px;color:#444">반전 훅. 김민성 59만뷰 포맷 벤치마크. 파산 진입 장벽 제거</td></tr>
+        <tr class="series-row-div"><td colspan="6">📅 7월 · ep25~ep28 · 유입2 + 전문1 + 전환1</td></tr>
+        <tr><td class="ep-num" style="color:#7f1900">ep25</td><td class="ep-title" style="color:#7f1900;font-weight:700">돈 안 갚고 버티면 3년 후 진짜 벌어지는 일</td><td><span class="badge 강클">강한클릭형</span></td><td style="font-size:13px;color:var(--muted)">7월 1주</td><td><span class="badge s5">Series 05</span></td><td style="font-size:14px;color:#7f1900;font-weight:600">어그로성 클릭 구조. 결과 공포 → 회생 선택 촉구. 조회수 기대</td></tr>
+        <tr><td class="ep-num">ep26</td><td class="ep-title">통장압류 직전 100% 나오는 신호 5가지</td><td><span class="badge 유입">유입형</span></td><td style="font-size:13px;color:var(--muted)">7월 2주</td><td><span class="badge s1">Series 01</span></td><td style="font-size:14px;color:#444">예방형 공포. 연체 전 시청자 → 조기 상담 유도</td></tr>
+        <tr><td class="ep-num">ep27</td><td class="ep-title">자영업자 개인회생 — 소득 증명이 모든 것을 결정합니다</td><td><span class="badge 전문">전문성형</span></td><td style="font-size:13px;color:var(--muted)">7월 3주</td><td><span class="badge s3">Series 03</span></td><td style="font-size:14px;color:#444">폐업 증가 → 자영업자 타겟 급증. 전국 채널 블루오션</td></tr>
+        <tr><td class="ep-num">ep28</td><td class="ep-title">개인회생 신청하면 바로 벌어지는 3가지 변화</td><td><span class="badge 전환">전환형</span></td><td style="font-size:13px;color:var(--muted)">7월 4주</td><td><span class="badge s6">Series 06</span></td><td style="font-size:14px;color:#444">3개월 마지막 편. 즉각 결과 제시 → 최강 CTA 전환 영상</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ========== TAB 2: 기제작 목록 ========== -->
+<div class="section" id="section-past">
+  <div class="sec-title">기제작 완료 — ep1 ~ ep16 (총 16편)</div>
+  <div class="plan-card full">
+    <table class="ep-table">
+      <thead><tr><th style="width:80px">편번호</th><th>제목</th><th style="width:90px">유형</th><th style="width:110px">조회수</th><th style="width:90px">상태</th></tr></thead>
+      <tbody>
+        <tr class="series-row-div"><td colspan="5">🔴 압류·추심 시리즈 (ep1~ep6) — 알고리즘 포지션 형성 구간</td></tr>
+        <tr><td class="ep-num">ep1 / 1화</td><td class="ep-title">2026년 전국민 250만원 압류방지통장 핵심 3가지</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">2,452회</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep2 / 2화</td><td class="ep-title">통장압류, '이거' 모르면 늦습니다</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">1,230회</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep3 / 3화</td><td class="ep-title">압류방지통장 2월 2일 첫날 은행방문 후기</td><td><span class="badge 강클">현장형</span></td><td class="views-big">152,515회 🏆</td><td class="st-done">✅ 채널 대표작</td></tr>
+        <tr><td class="ep-num">ep4 / 4화</td><td class="ep-title">연말정산 시즌 강제집행 급증, 이유가 있습니다</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">495회</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep5 / 5화</td><td class="ep-title">채권추심 단계별 확실한 대응방법</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">178회</td><td class="st-done">✅ 제목 개선 여지</td></tr>
+        <tr><td class="ep-num">ep6 / 6화</td><td class="ep-title">압류방지통장 개설 은행별 차이 취재해봤더니</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">1,866회</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr class="series-row-div"><td colspan="5">🔵 개인회생 입문 시리즈 (ep7~ep9)</td></tr>
+        <tr><td class="ep-num">ep7 / 7화</td><td class="ep-title">개인회생 절차 4단계 한번에 정리</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">156회</td><td class="st-done">✅ 제목 개선 여지</td></tr>
+        <tr><td class="ep-num">ep8 / 8화</td><td class="ep-title">개인회생, 연체되고 나서 알아보면 늦는 이유</td><td><span class="badge 전환">전환형</span></td><td class="views-sm">222회</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep9 / 9화</td><td class="ep-title">개인파산 입문편 — 오해와 진실</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">집계중</td><td class="st-pend">⏳ 편집중</td></tr>
+        <tr class="series-row-div"><td colspan="5">🟢 회생전문성 시리즈 (ep10~ep16) — 리얼로펌 원고시스템 제작분</td></tr>
+        <tr><td class="ep-num">ep10</td><td class="ep-title">개인회생 vs 신용회복(워크아웃) — 실제 결과로 비교합니다</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">집계중</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep11</td><td class="ep-title">대구회생법원 특집 — 부산과 이렇게 다릅니다</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">집계중</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep12</td><td class="ep-title">지급명령 받았을 때 골든타임 — 14일이 전부입니다</td><td><span class="badge 유입">유입형</span></td><td class="views-sm">집계중</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep13</td><td class="ep-title">나도 개인회생 될까 — 자격 판단 기준 5가지</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">집계중</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep14</td><td class="ep-title">개인회생 변제금이란 — 매달 얼마를 내야 하나</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">집계중</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep15</td><td class="ep-title">개인회생 변제금, 이렇게 하면 줄어듭니다</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">신규</td><td class="st-done">✅ 게시완료</td></tr>
+        <tr><td class="ep-num">ep16</td><td class="ep-title">개인회생 기각되는 사람들의 공통점</td><td><span class="badge 전문">전문성형</span></td><td class="views-sm">신규</td><td class="st-done">✅ 게시완료</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px;padding:12px 18px;background:#fff8ee;border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;font-size:14px;color:#444;line-height:1.8;">
+      <strong style="color:var(--primary);">📊 구간 진단:</strong>
+      ep1~ep6 압류시리즈 → 알고리즘 포지션 확보 완료 (탐색 유입 60.5%).
+      ep10~ep16 전문성 연속 편성 → <strong>유입형 공백 발생</strong>.
+      ep17부터 매월 <strong>유입2 + 전문1 + 전환1 균형 구조</strong>로 재점화한다.
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB 3: 향후 12편 상세 ========== -->
+<div class="section" id="section-future">
+  <div class="sec-title">향후 12편 상세 기획 — ep17 ~ ep28</div>
+
+  <!-- 5월 -->
+  <div class="month-header">
+    <h3>📅 5월 — ep17 ~ ep20</h3>
+    <div class="month-badge">
+      <span class="m-badge mb-in">유입 2편</span>
+      <span class="m-badge mb-ex">전문성 1편</span>
+      <span class="m-badge mb-cv">전환 1편</span>
+    </div>
+  </div>
+  <div class="month-body">
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">17</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">통장거래내역의 비밀 — 법원이 통장을 이렇게 봅니다</div>
+          <div class="ep-card-tags"><span class="badge 유입">유입형</span><span class="badge s2">Series 02 추심대응</span><span style="font-size:12px;color:var(--muted)">ep16 예고 이행편 · 퍼널: 상황이해</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>ep16에서 직접 예고한 이어지는 주제</li><li>실무 현장 통장 분석 — 전국 채널 미개척</li><li>기각 불안 시청자 = 상담 전환 직결</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>법원이 반드시 묻는 4가지 통장 패턴</li><li>"숨기면 더 걸린다" 역설 구조</li><li>채권자 누락 시도 → 실제 발각 케이스</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이승진 — 채권자 누락 통장 발각 사례</li><li>메이트윈 — 통장내역 보정권고</li><li>김민성 — 소명 안 되는 돈 처리</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">18</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">급여압류 당하면 월급 실제로 이렇게 됩니다</div>
+          <div class="ep-card-tags"><span class="badge 유입">유입형</span><span class="badge s1">Series 01 압류생존</span><span style="font-size:12px;color:var(--muted)">직장인 타겟 특화 · 퍼널: 공포유입</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>쇼츠 2위 "급여압류 30% 증가" 반응 확인</li><li>직장인 = 부산 회생 주요 상담층</li><li>회사 통보 여부 = 1순위 불안 → 클릭 강함</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>급여 1/2·1/3 압류 구체 수치</li><li>"회사가 알게 되나요?" 불안 정면 해소</li><li>회생 신청 시 즉시 압류 중지 효과 강조</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이서영 변호사 — 급여압류 영상</li><li>회생파산TV — 급여압류 실제 사례</li><li>기사회생TV — 직장인 회생 특화</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">19</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">개인회생 — 갚아야 하는 돈 vs 면제되는 돈 완전 총정리</div>
+          <div class="ep-card-tags"><span class="badge 전문">전문성형</span><span class="badge s6">Series 06 결정강제</span><span style="font-size:12px;color:var(--muted)">정보 검색형 · 퍼널: 구조인식</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>신청 전 가장 많이 묻는 질문 1위</li><li>4월 전략 보고서 편성안 항목</li><li>검색 유입 + 상담 전환 동시 작동</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>면제: 카드·대출·사채 등 일반 채무</li><li>비면제: 세금·벌금·양육비·고의 불법행위</li><li>오해 케이스: 가족 채무·전세보증금</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이서영 — 면제/비면제 채무 비교</li><li>든든 이지선 — 채무 항목 정리</li><li>김민성 — 면책 안 되는 채무</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">20</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">개인회생 하고도 다시 무너지는 사람의 공통점</div>
+          <div class="ep-card-tags"><span class="badge 전환">전환형</span><span class="badge s5">Series 05 실패·리스크</span><span style="font-size:12px;color:var(--muted)">실패 케이스형 · 퍼널: 결정강제</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>손해 회피 심리 자극 → 전환률 최고 유형</li><li>4월 전략 보고서 17편 항목</li><li>"혼자 하면 위험" → 전문가 필요성 각인</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>실패 패턴: 변제금 중단·소득 변화 대응 못함</li><li>"성실한 1인" vs "무너진 1인" 비교</li><li>실패 방지 = 전문가와 함께 → 상담 유도</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이승진 — 회생 폐지 사유</li><li>메이트윈 — 면책 후 관리 실패</li><li>김민성 — 회생 도중 포기 이유</li></ul></div>
+      </div>
+    </div>
+
+  </div><!-- /5월 -->
+
+  <!-- 6월 -->
+  <div class="month-header" style="margin-top:28px;">
+    <h3>📅 6월 — ep21 ~ ep24</h3>
+    <div class="month-badge">
+      <span class="m-badge mb-in">유입 2편</span>
+      <span class="m-badge mb-ex">전문성 1편</span>
+      <span class="m-badge mb-cv">전환 1편</span>
+    </div>
+  </div>
+  <div class="month-body">
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">21</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">채권추심 이건 불법입니다 — 당장 신고하세요</div>
+          <div class="ep-card-tags"><span class="badge 유입">유입형</span><span class="badge s2">Series 02 추심대응</span><span style="font-size:12px;color:var(--muted)">분노형 · 퍼널: 공포유입</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>추심 주제 = 쇼츠 조회수 최상위 반복 확인</li><li>"신고" 키워드 → 분노→즉각 행동 연결</li><li>채무자보호법 강화로 시의성 높음</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>불법 추심 5가지 유형 + 실제 사례</li><li>금융감독원 신고 방법 실전 가이드</li><li>불법 확인 후 개인회생 연결 구조</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>기사회생TV 김민수 — 추심 클릭형</li><li>메이트윈 — 채권추심 대응 시리즈</li><li>이서영 — 불법추심 신고 사례</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">22</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">직장인 개인회생 완전 가이드 — 회사는 알게 되나요</div>
+          <div class="ep-card-tags"><span class="badge 유입">유입형</span><span class="badge s3">Series 03 개인회생판단</span><span style="font-size:12px;color:var(--muted)">직장인 특화 · 퍼널: 상황이해</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>ep18(급여압류)과 자연스러운 직장인 시리즈</li><li>"회사 통보" = 직장인 상담 진입 최대 걸림돌</li><li>직장인 수임 = 안정 소득 = 양질 리드</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>회사 통보 안 됨 — 비밀 유지 원칙 명확히</li><li>급여 압류 → 회생 신청 즉시 중지</li><li>직장인 소득 증명 간소화 장점</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>기사회생TV — 직장인 회생 전문</li><li>이서영 — 근로자 회생 절차</li><li>든든 — 직장인 소득 증명 가이드</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">23</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">부산 회생법원 보정권고 — 실제 사례 완전 정리</div>
+          <div class="ep-card-tags"><span class="badge 전문">전문성형</span><span class="badge s7">Series 07 사례·결과</span><span style="font-size:12px;color:var(--green);font-weight:700">🏆 리얼로펌 독점 포지션</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>전국 어떤 채널도 미개척 주제</li><li>보정권고 = 기각 90%의 원인 (ep16 확인)</li><li>부산 로컬 검색 독점 노출 가능</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>부산 회생법원만의 보정 특징</li><li>자주 나오는 보정 항목 TOP 5</li><li>보정권고 받았을 때 대응 타임라인</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>대표님 직접 실무 경험 = 핵심 소스</li><li>서울 회생법원 영상과 비교 구조 활용</li><li>A플랜(클로드 독립 제작) 검토 가능</li></ul></div>
+      </div>
+      <div class="note-box">💡 이 편은 외부 스크립트 벤치마크보다 직접 실무 경험이 핵심입니다. 경쟁 채널 스크립트 없이 A플랜으로 진행하는 것도 좋습니다.</div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">24</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">파산해도 인생 안 끝납니다 — 실제로 달라지는 것들</div>
+          <div class="ep-card-tags"><span class="badge 전환">전환형</span><span class="badge s4">Series 04 개인파산오해깨기</span><span style="font-size:12px;color:var(--muted)">반전형 · 퍼널: 결정강제</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>김민성 "파산해도 안 끝납니다" 59만뷰 검증</li><li>파산 주저하는 분들 마지막 걸림돌 제거</li><li>반전 훅 + 희망 메시지 = 구독 전환 강함</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>파산 불이익 오해 TOP 5 팩트체크</li><li>실제 달라지는 것 vs 안 달라지는 것</li><li>"파산 후 재기" 사례 + 희망 클로징</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>김민성 — 59만뷰 파산 반전 영상 ★핵심</li><li>이서영 — 파산 불이익 팩트체크</li><li>회생파산TV — 파산 후 실생활 변화</li></ul></div>
+      </div>
+    </div>
+
+  </div><!-- /6월 -->
+
+  <!-- 7월 -->
+  <div class="month-header" style="margin-top:28px;">
+    <h3>📅 7월 — ep25 ~ ep28</h3>
+    <div class="month-badge">
+      <span class="m-badge mb-in">유입 2편</span>
+      <span class="m-badge mb-ex">전문성 1편</span>
+      <span class="m-badge mb-cv">전환 1편</span>
+    </div>
+  </div>
+  <div class="month-body">
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge 강클">25</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title 강클-title">돈 안 갚고 버티면 3년 후 진짜 벌어지는 일</div>
+          <div class="ep-card-tags"><span class="badge 강클">강한클릭형</span><span class="badge s5">Series 05 실패·리스크</span><span style="font-size:12px;color:#7f1900;font-weight:700">어그로성 클릭 구조 · 퍼널: 결정강제</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>어그로성 클릭 구조 — 강한 조회수 기대</li><li>"버티기" 검색 = 결정 못 내린 잠재 고객</li><li>결과 공포 → 회생 선택 촉구 → 상담 전환</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>버텼더니: 압류→신용불량→재산 처분 흐름</li><li>실제 케이스: "3년 버틴 결과가 이렇습니다"</li><li>버티기 vs 회생 — 실제 숫자 비교</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>김민성 — "5년 버티면 빚 안갚아도" 45만뷰 역발상</li><li>이서영 — 연체 장기화 결과 설명</li><li>메이트윈 — 소멸시효 관련 현실 설명</li></ul></div>
+      </div>
+      <div class="note-box warn-note">⚠️ 제작 방향: 채무 회피 조장이 아닌 "버티기의 현실적 결과"를 보여줌으로써 회생 선택을 유도하는 구조. 법적·윤리적으로 문제없는 방향으로 제작.</div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">26</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">통장압류 직전 100% 나오는 신호 5가지</div>
+          <div class="ep-card-tags"><span class="badge 유입">유입형</span><span class="badge s1">Series 01 압류생존</span><span style="font-size:12px;color:var(--muted)">예방형 · 퍼널: 공포유입</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>연체 전 시청자 = 아직 회생 생각 없는 층</li><li>예방 공포형 → 조기 상담 유도</li><li>알고리즘 압류 포지션 유지 보강</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>독촉문자 → 지급명령 → 압류 단계 흐름</li><li>"이 단계에서 대응하면 막을 수 있습니다"</li><li>신호 포착 → 즉시 상담 CTA 연결</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이서영 — 연체 단계별 변화</li><li>메이트윈 — 압류 전 징후 관련</li><li>기사회생TV — 통장압류 예방</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">27</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">자영업자 개인회생 — 소득 증명이 모든 것을 결정합니다</div>
+          <div class="ep-card-tags"><span class="badge 전문">전문성형</span><span class="badge s3">Series 03 개인회생판단</span><span style="font-size:12px;color:var(--muted)">자영업자 특화 · 퍼널: 구조인식</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>폐업 증가 → 자영업자 타겟 급증</li><li>전국 채널 자영업자 특화 영상 블루오션</li><li>부산 자영업자 비율 높음 → 로컬 효과</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>매출·비용 증빙의 중요성</li><li>폐업 후 소득 없을 때 처리 방법</li><li>사업 채무 vs 개인 채무 구분</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>김민성 — 자영업자 소득 산정</li><li>메이트윈 — 영업소득자 비용 인정</li><li>황준선 — 자영업 실소득 소명</li></ul></div>
+      </div>
+    </div>
+
+    <div class="ep-card">
+      <div class="ep-card-top">
+        <div class="ep-num-badge">28</div>
+        <div class="ep-card-meta">
+          <div class="ep-card-title">개인회생 신청하면 바로 벌어지는 3가지 변화</div>
+          <div class="ep-card-tags"><span class="badge 전환">전환형</span><span class="badge s6">Series 06 결정강제</span><span style="font-size:12px;color:var(--green);font-weight:700">🎯 3개월 최종 CTA 핵심 편</span></div>
+        </div>
+      </div>
+      <div class="ep-card-body">
+        <div class="ep-body-col"><h6>선정 이유</h6><ul><li>4월 전략 보고서 22편 — "전환핵심" 영상</li><li>3개월 편성의 최종 CTA 마무리</li><li>즉각 결과 제시 → 결정 장벽 최소화</li></ul></div>
+        <div class="ep-body-col"><h6>핵심 제작 포인트</h6><ul><li>신청 즉시: 추심·압류 중지 + 심리적 안도</li><li>이후 흐름: 개시결정→인가→면책 예고</li><li>클로징: 상담 링크 + 구독 CTA 동시</li></ul></div>
+        <div class="ep-body-col"><h6>B플랜 벤치마크</h6><ul><li>이서영 — 개인회생 신청 효과</li><li>김민성 — 개시결정 즉시 변화</li><li>기사회생TV — 신청 후 첫 달</li></ul></div>
+      </div>
+      <div class="note-box">💡 이 영상 마무리에 CTA 통일 스크립트 3개를 모두 사용 — "설명란 확인 / 상담 링크 / 다음 시리즈 예고"</div>
+    </div>
+
+  </div><!-- /7월 -->
+</div>
+
+<!-- ========== TAB 4: 제작 가이드 ========== -->
+<div class="section" id="section-guide">
+  <div class="sec-title">제작 가이드 — 효경씨를 위한 인수인계 문서</div>
+
+  <div class="guide-grid">
+    <div class="guide-card">
+      <h4>📋 B플랜 제작 프로세스 (매 편 동일)</h4>
+      <ol>
+        <li>해당 편 주제로 유튜브 검색 → 상위 4개 영상 선택</li>
+        <li>각 영상 자막 또는 받아쓰기로 스크립트 PDF 제작</li>
+        <li>GPT에 4개 스크립트 업로드 → 분석 + 기획 초안 PDF</li>
+        <li>Claude 프로젝트에 스크립트 4개 + GPT 초안 업로드</li>
+        <li>"ep○○ 대본 작업 부탁드립니다" 요청 → HTML 파일 수령</li>
+        <li>검토 → 촬영 → GitHub ep○○.html 업로드</li>
+      </ol>
+    </div>
+    <div class="guide-card">
+      <h4>📅 주간 제작 스케줄</h4>
+      <ul>
+        <li><strong>화요일:</strong> 촬영 2편 진행</li>
+        <li><strong>수~목요일:</strong> 편집 1편 완성</li>
+        <li><strong>금요일:</strong> 업로드 1편</li>
+        <li><strong>→ 월 4편, 3개월 12편 완성</strong></li>
+        <li>스크립트 준비는 촬영 1주 전 완료 목표</li>
+        <li>다음 달 분량 미리 준비 권장 (파이프라인 유지)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">영상 1편당 필수 체크리스트 10</div>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">4월 전략 보고서 Chapter 09 기준 — 단발 영상이 아니라 구조로 밀어붙인다</p>
+  <div class="plan-card full">
+    <table class="chk-table">
+      <thead><tr><th style="width:50px;text-align:center">번호</th><th>체크 항목</th><th style="width:200px">핵심 이유</th></tr></thead>
+      <tbody>
+        <tr><td class="chk-num">1</td><td>제목에 <strong>상황·공포·반전</strong> 트리거가 있는가</td><td class="chk-key">클릭률 3~5배 차이</td></tr>
+        <tr><td class="chk-num">2</td><td>오프닝 20초에 <strong>오늘의 상황·문제</strong>가 나오는가</td><td class="chk-key">초기 이탈 방지</td></tr>
+        <tr><td class="chk-num">3</td><td><strong>목차(질문 3~7개)</strong>가 30초 내 화면에 보이는가</td><td class="chk-key">인지부하 관리</td></tr>
+        <tr><td class="chk-num">4</td><td>핵심 숫자·금액·기준이 <strong>화면 자막으로 고정</strong>되는가</td><td class="chk-key">기억 고정</td></tr>
+        <tr><td class="chk-num">5</td><td>전문용어는 <strong>생활어로 먼저</strong> 풀고 사용하는가</td><td class="chk-key">이탈 방지</td></tr>
+        <tr><td class="chk-num">6</td><td>혼동 포인트(금액·시행일·예외)를 <strong>표/하이라이트</strong>로 정리하는가</td><td class="chk-key">리얼 차별화</td></tr>
+        <tr><td class="chk-num">7</td><td>클로징에 <strong>핵심 3가지 요약</strong>이 있는가</td><td class="chk-key">기억에 남는 마무리</td></tr>
+        <tr><td class="chk-num">8</td><td><strong>다음 편 예고·브릿지</strong>가 자연스럽게 들어가는가</td><td class="chk-key">퍼널 이동 핵심</td></tr>
+        <tr><td class="chk-num">9</td><td><strong>CTA 통일 스크립트</strong>가 클로징에 들어가는가</td><td class="chk-key">상담 전환 직결</td></tr>
+        <tr><td class="chk-num">10</td><td>설명란에 <strong>상담 링크·다음편 링크</strong>가 포함되는가</td><td class="chk-key">전환 KPI 직결</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <div class="guide-grid" style="margin-top:0;">
+    <div class="guide-card">
+      <h4>🤖 Claude 활용 팁</h4>
+      <ul>
+        <li>반드시 <strong>리얼로펌 Claude 프로젝트</strong> 안에서 작업</li>
+        <li>스크립트 PDF는 한 번에 4~6개 올려도 됨</li>
+        <li>"ep○○ [주제] 대본 작업 부탁드립니다" 형식으로 요청</li>
+        <li>수치 예시는 항상 직접 검산 후 촬영 진행</li>
+        <li>HTML 파일은 GitHub ep○○.html로 저장</li>
+        <li>수정 요청 시 같은 프로젝트에서 재요청</li>
+      </ul>
+    </div>
+    <div class="guide-card">
+      <h4>⚠️ 반드시 지켜야 할 원칙</h4>
+      <ul>
+        <li>경쟁 채널 수치·예시 <strong>직접 복붙 금지</strong></li>
+        <li>수치 부등호 항상 검산 (변제금·조회수 등)</li>
+        <li>"총 빚" 대신 <strong>"총 부채"</strong> — 구어체 원칙 유지</li>
+        <li>법률 용어는 반드시 쉬운 말로 풀어서</li>
+        <li>smileagain4u.com URL 반드시 포함</li>
+        <li>강한클릭형 영상 — 법적·윤리적 방향 확인 필수</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-box">
+    <h4>리얼로펌 상담 링크 — 모든 영상 필수 포함</h4>
+    <p>설명란 · 대본 클로징 · GitHub HTML 전부에 동일 적용<br>
+    <a href="https://smileagain4u.com/#home">https://smileagain4u.com/#home</a></p>
+  </div>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
